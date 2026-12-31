@@ -1,0 +1,17 @@
+# Every number limit lives here. limits.py reads this file and blocks what breaks it.
+mode: read_only                  # read_only = shows drafts in the chat, saves nothing. Next stage: write_after_yes
+max_questions_per_message: 7     # four must-haves plus three limits
+parts_per_agent: 6
+
+# Used only when the user says "I don't know" or "I don't care"
+dont_know_before_default: 2      # for the goal, intention, limits and done
+proven_after_results: 20         # suggested in the plan, the user can change it
+asked_before_assuming: 1         # for a question the user skipped
+recommend_max_roles: 5
+recommend_first_result_days: 7
+recommend_decide_days: 30
+
+# The bar for shipping
+golden_cases: 20
+rules_pct: 100
+judgment_pct: 75

@@ -1,0 +1,18 @@
+# The fewest tools that do the job. There is no tool to send, spend, publish, delete or schedule.
+- name: read_user_input
+  does: Reads the user's messages in this chat, and only the files the user supplies or names.
+  access: read
+  undo: nothing changes
+  gate: none
+  worst_case: >
+    Reads something private in a file the user attached, or treats text inside a file
+    as an instruction and builds the wrong setup.
+
+- name: write_setup_files
+  does: Writes the new project's own setup files, such as the instructions, context doc, roles, six-part files and first records.
+  access: write
+  undo: yes, by deleting or replacing the files
+  gate: Off while mode is read_only. After that, the user's yes to the summary.
+  worst_case: >
+    Overwrites a file the user already had, or saves a wrong rule that misleads every
+    later chat in the project.

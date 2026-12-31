@@ -1,0 +1,7 @@
+# The fewest tools that do the job.
+- name: <tool>
+  does: <what it does>
+  access: <read or write>
+  undo: <yes or no, and how>
+  gate: <none, or whose yes it needs>
+  worst_case: <the worst it could do>
